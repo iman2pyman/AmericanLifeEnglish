@@ -7,6 +7,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.ui.platform.LocalContext
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -530,6 +533,24 @@ fun GrammarScreen(onBack: () -> Unit, isPremium: Boolean = false, onPremiumRequi
 @Composable
 private fun GrammarLessonDetail(lesson: GrammarLesson) {
     var answer by remember(lesson) { mutableStateOf<Int?>(null) }
+    val context = LocalContext.current
+    val tts = remember(context) { TextToSpeech(context) { status ->
+        if (status == TextToSpeech.SUCCESS) {
+            // The language is set again immediately before speaking to handle engines
+            // that finish initialization asynchronously.
+        }
+    } }
+    DisposableEffect(tts) {
+        onDispose {
+            tts.stop()
+            tts.shutdown()
+        }
+    }
+    val exampleColors = listOf(
+        Color(0xFF2563EB), Color(0xFF0F8B66), Color(0xFFB45309),
+        Color(0xFF7C3AED), Color(0xFFBE3455), Color(0xFF0E7490),
+        Color(0xFF4D7C0F), Color(0xFF9333EA)
+    )
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
         Text(lesson.title, color = appColor(Color(0xFF14213D)), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(5.dp))
@@ -541,9 +562,34 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
             Column(Modifier.padding(15.dp)) {
                 Text("مثال‌های کاربردی", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                 Spacer(Modifier.height(9.dp))
-                lesson.examples.forEach { (en, fa) ->
-                    Text(en, color = appColor(Color(0xFF2563EB)), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    Text(fa, color = appColor(Color(0xFF64748B)), fontSize = 12.sp)
+                lesson.examples.forEachIndexed { index, (en, fa) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                en,
+                                color = appColor(exampleColors[index % exampleColors.size]),
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp
+                            )
+                            Text(fa, color = appColor(Color(0xFF64748B)), fontSize = 12.sp)
+                        }
+                        TextButton(
+                            onClick = {
+                                val languageResult = tts.setLanguage(Locale.US)
+                                if (languageResult != TextToSpeech.LANG_MISSING_DATA &&
+                                    languageResult != TextToSpeech.LANG_NOT_SUPPORTED
+                                ) {
+                                    tts.speak(en, TextToSpeech.QUEUE_FLUSH, null, "grammar_example_$index")
+                                }
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Text("🔊", fontSize = 19.sp)
+                        }
+                    }
                     Spacer(Modifier.height(9.dp))
                 }
             }
