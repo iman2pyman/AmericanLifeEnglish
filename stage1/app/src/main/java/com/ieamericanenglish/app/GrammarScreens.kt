@@ -534,6 +534,8 @@ fun GrammarScreen(onBack: () -> Unit, isPremium: Boolean = false, onPremiumRequi
 private fun GrammarLessonDetail(lesson: GrammarLesson) {
     var answer by remember(lesson) { mutableStateOf<Int?>(null) }
     val context = LocalContext.current
+    val lessonNumber = grammarLessons.indexOf(lesson) + 1
+    val displayedExamples = grammarExamplesByLesson[lessonNumber] ?: lesson.examples
     val tts = remember(context) { TextToSpeech(context) { status ->
         if (status == TextToSpeech.SUCCESS) {
             // The language is set again immediately before speaking to handle engines
@@ -562,7 +564,7 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
             Column(Modifier.padding(15.dp)) {
                 Text("مثال‌های کاربردی", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                 Spacer(Modifier.height(9.dp))
-                lesson.examples.forEachIndexed { index, (en, fa) ->
+                displayedExamples.forEachIndexed { index, (en, fa) ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
