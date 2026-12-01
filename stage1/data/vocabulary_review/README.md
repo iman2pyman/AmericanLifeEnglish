@@ -17,7 +17,7 @@
 - Source CEFR labels: 871 C1, 25 B2, 4 B1.
 - 112 source IPA strings lacked a closing slash. In the production copy only, the missing trailing delimiter was appended; phonetic content was not altered.
 - The five held-out words listed above remain in the candidate review dataset and were not added to the production asset.
-- Persian glosses, General American IPA values, pronunciation guides, examples, and synonym/antonym pairs have not yet been comprehensively checked against dictionary references. Three records (`accost`, `affluent`, `alleged`) have received partial dictionary-based editorial review and corrections; their remaining fields are still pending. The other 813 records retain `imported_pending_editorial_review`. All 816 records remain `ready_flag: false`; none is marked ready for release. This status is metadata; the app loader currently loads records from the numbered asset files.
+- Persian glosses, General American IPA values, pronunciation guides, examples, and synonym/antonym pairs have not yet been comprehensively checked against dictionary references. The first-pass editorial review has now covered 75 of the 816 imported entries; all 75 are marked `partial_editorial_review`, and all remain `ready_flag: false`. The other 741 records retain `imported_pending_editorial_review`. No entry has final release approval. The first-pass work primarily refined Persian glosses, definitions, and example usage; pronunciation, CEFR placement, and lexical relations remain to be verified source-by-source. This status is metadata; the app loader currently loads records from the numbered asset files.
 
 ## Integration notes
 - `VocabularyData.kt` discovers every root asset matching `vocabulary_additional_###.json`; `vocabulary_additional_025.json` is therefore loaded automatically.
@@ -33,11 +33,14 @@ The 79 source headwords already found in at least one scanned repository vocabul
 
 ## Editorial review progress — 2026-12-01
 - Structural checks on the new asset: 816 records, 816 unique normalized headwords, all 10 required fields populated, valid CEFR labels, and slash-delimited IPA strings.
-- Partial dictionary-based review completed for:
-  - `accost`: clarified the threatening/unwelcome approach nuance in the English definition and Persian gloss.
-  - `affluent`: removed the inaccurate Persian gloss “فراوان”.
-  - `alleged`: corrected the Persian meaning and improved the example and translation.
-- These three entries are marked `partial_editorial_review`, not approved; pronunciation guidance and remaining lexical details still need review.
+- First-pass editorial review has covered 75 entries, in five batches. The reviewed headwords are:
+  - Batch 1: `abhor`, `abjure`, `abortive`, `abound`, `abrogate`, `abstemious`, `accomplice`, `accost`, `acknowledged`, `acme`, `acrimonious`, `adamant`, `adherent`, `admonish`, `adroit`, `advent`.
+  - Batch 2: `adversary`, `aegis`, `afflict`, `affluent`, `alacrity`, `allay`, `alleged`, `alleviate`, `allude`, `aloof`, `altruistic`, `ambiguous`, `ameliorate`, `amicable`.
+  - Batch 3: `amnesty`, `amorous`, `analogous`, `anathema`, `annals`, `anomaly`, `anthropologist`, `antipathy`, `antiquated`, `antithesis`, `apathy`, `appalled`, `appellation`, `arbiter`, `archaic`.
+  - Batch 4: `ardent`, `artifice`, `artless`, `ascend`, `ascertain`, `ascetic`, `asinine`, `asperity`, `aspirant`, `assiduous`, `astute`, `atrophy`, `attenuated`, `attest`, `atypical`.
+  - Batch 5: `au courant`, `audacity`, `augment`, `austere`, `automaton`, `avarice`, `aversion`, `avid`, `badger`, `bagatelle`, `balk`, `banal`, `barometer`, `bedlam`, `begrudge`.
+- All 75 are marked `partial_editorial_review`, not approved. The first-pass edits focused on meaning precision, Persian glosses, definitions, and example naturalness. General American IPA, Persian pronunciation guidance, CEFR level, and lexical relations still require independent source-by-source verification.
+- In particular, examples/glosses were corrected where the original was misleading or unnatural (e.g. `abortive`, `admonish`, `anathema`, `anthropologist`, `barometer`, and `begrudge`).
 - Automated checks are structural and cannot certify semantic accuracy, naturalness, IPA accuracy, or CEFR placement.
 - The validation script was updated to support both legacy top-level JSON arrays and the newer `{"words": [...]}` format. A prior CI failure was caused by the validator assuming every asset used the newer wrapper format.
 
