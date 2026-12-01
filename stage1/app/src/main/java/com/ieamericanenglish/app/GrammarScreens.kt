@@ -629,7 +629,7 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
 }
 
 @Composable
-private fun GrammarQuizPanel(examples: List<Pair<String, String>>) {
+private fun GrammarQuizPanel(examples: List<String>) {
     var questions by remember(examples) { mutableStateOf(emptyList<GrammarQuizQuestion>()) }
     var questionIndex by remember(examples) { mutableIntStateOf(0) }
     var selectedAnswer by remember(examples) { mutableStateOf<Int?>(null) }
