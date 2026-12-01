@@ -623,7 +623,79 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
                 }
             }
         }
+        GrammarQuizPanel(examples = displayedExamples)
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun GrammarQuizPanel(examples: List<Pair<String, String>>) {
+    var questions by remember(examples) { mutableStateOf(emptyList<GrammarQuizQuestion>()) }
+    var questionIndex by remember(examples) { mutableIntStateOf(0) }
+    var selectedAnswer by remember(examples) { mutableStateOf<Int?>(null) }
+    var score by remember(examples) { mutableIntStateOf(0) }
+
+    Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp), shape = RoundedCornerShape(16.dp), color = appColor(Color.White), shadowElevation = 1.dp) {
+        Column(Modifier.padding(15.dp)) {
+            Text("آزمون از مثال‌های همین درس", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+            Spacer(Modifier.height(5.dp))
+            Text("سؤال‌ها از مثال‌های همین درس ساخته می‌شوند؛ جهت سؤال و ترتیب گزینه‌ها در هر نوبت تغییر می‌کند.", color = appColor(Color(0xFF64748B)), fontSize = 12.sp, lineHeight = 20.sp)
+            Spacer(Modifier.height(10.dp))
+            if (questions.isEmpty()) {
+                Button(onClick = {
+                    questions = generateGrammarQuiz(examples)
+                    questionIndex = 0
+                    selectedAnswer = null
+                    score = 0
+                }, enabled = examples.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("شروع آزمون") }
+            } else if (questionIndex >= questions.size) {
+                Text("آزمون تمام شد", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Text("نتیجه: $score از ${questions.size}", color = appColor(Color(0xFF0F8B66)), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Button(onClick = {
+                    questions = generateGrammarQuiz(examples)
+                    questionIndex = 0
+                    selectedAnswer = null
+                    score = 0
+                }, modifier = Modifier.fillMaxWidth()) { Text("آزمون دوباره با ترتیب جدید") }
+            } else {
+                val question = questions[questionIndex]
+                Text("سؤال ${questionIndex + 1} از ${questions.size}", color = appColor(Color(0xFF2563EB)), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Spacer(Modifier.height(7.dp))
+                Text(question.prompt, color = appColor(Color(0xFF18243A)), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Spacer(Modifier.height(8.dp))
+                question.options.forEachIndexed { index, option ->
+                    val background = when {
+                        selectedAnswer == null -> appColor(Color(0xFFF4F7FC))
+                        index == question.correctIndex -> appColor(Color(0xFFE2F5ED))
+                        selectedAnswer == index -> appColor(Color(0xFFFFE8E8))
+                        else -> appColor(Color(0xFFF4F7FC))
+                    }
+                    Surface(Modifier.fillMaxWidth().padding(vertical = 3.dp).clickable(enabled = selectedAnswer == null) {
+                        selectedAnswer = index
+                        if (index == question.correctIndex) score++
+                    }, shape = RoundedCornerShape(10.dp), color = background) {
+                        Text(option, Modifier.padding(12.dp), color = appColor(Color(0xFF18243A)), fontSize = 13.sp)
+                    }
+                }
+                if (selectedAnswer != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        if (selectedAnswer == question.correctIndex) "آفرین! پاسخ درست است." else "پاسخ درست: ${question.options[question.correctIndex]}",
+                        color = if (selectedAnswer == question.correctIndex) appColor(Color(0xFF0F8B66)) else appColor(Color(0xFFB54747)),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp
+                    )
+                    Text(question.explanation, color = appColor(Color(0xFF64748B)), fontSize = 12.sp, lineHeight = 20.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = {
+                        questionIndex++
+                        selectedAnswer = null
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (questionIndex == questions.lastIndex) "نمایش نتیجه" else "سؤال بعدی")
+                    }
+                }
+            }
+        }
     }
 }
 
