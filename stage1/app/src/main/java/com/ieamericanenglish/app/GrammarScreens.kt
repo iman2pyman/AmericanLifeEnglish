@@ -623,7 +623,7 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
                 }
             }
         }
-        GrammarQuizPanel(examples = displayedExamples)
+        GrammarQuizPanel(examples = displayedExamples.map { it.first })
         Spacer(Modifier.height(24.dp))
     }
 }
