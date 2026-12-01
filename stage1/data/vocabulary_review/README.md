@@ -40,3 +40,9 @@ The 79 source headwords already found in at least one scanned repository vocabul
 - These three entries are marked `partial_editorial_review`, not approved; pronunciation guidance and remaining lexical details still need review.
 - Automated checks are structural and cannot certify semantic accuracy, naturalness, IPA accuracy, or CEFR placement.
 - The validation script was updated to support both legacy top-level JSON arrays and the newer `{"words": [...]}` format. A prior CI failure was caused by the validator assuming every asset used the newer wrapper format.
+
+
+## Automated verification results
+- On commit `ce76abf7e2dfa8a862c4f8a0e95e2b7c747662a4`, the vocabulary-asset validator passed and the Gradle `:app:compileDebugKotlin` plus `:app:testDebugUnitTest` step completed successfully.
+- Debug APK assembly and artifact upload also completed successfully on commit `b54f93f97594aafc68f97c99e63355255adb7f07`, which contained the same 816-record vocabulary asset and the three editorial corrections.
+- Workflow run details: [Vocabulary checks](https://github.com/iman2pyman/AmericanLifeEnglish/actions/runs/46702292783) · [Debug APK build](https://github.com/iman2pyman/AmericanLifeEnglish/actions/runs/46702009534).
