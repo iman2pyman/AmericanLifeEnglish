@@ -50,7 +50,7 @@ internal fun generateGrammarQuiz(
         .shuffled(random)
 
     return candidates.take(questionCount).map { (prompt, correct, target) ->
-        val options = (target.words.filterNot { it.equals(correct, ignoreCase = true) } + correct)
+        val options = (target.words.filterNot { it.equals(correct, ignoreCase = true) }.shuffled(random).take(3) + correct)
             .distinct()
             .shuffled(random)
         GrammarQuizQuestion(
