@@ -48,11 +48,11 @@ jobs:
 
       - name: Build Stage 1 APK
         working-directory: stage1
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleReviewDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AmericanLifeEnglish-Stage1-APK
-          path: stage1/app/build/outputs/apk/debug/*.apk
+          name: AmericanLifeEnglish-Full-Access-Review
+          path: stage1/app/build/outputs/apk/review/debug/*.apk
           if-no-files-found: error
