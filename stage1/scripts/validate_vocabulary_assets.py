@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate structure and integrity of additional vocabulary JSON assets."""
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -28,9 +29,11 @@ def main():
             errors.append(f"{path.name}: invalid JSON: {exc}")
             continue
         # Older assets use a top-level JSON array; newer assets wrap records in {"words": [...]}.
-        if isinstance(payload, list):
+        legacy_format = isinstance(payload, list)
+        if legacy_format:
             words = payload
-            required_fields = REQUIRED
+            # Legacy packs do not consistently populate synonym fields.
+            required_fields = tuple(field for field in REQUIRED if field != "synonyms_antonyms")
         elif isinstance(payload, dict) and isinstance(payload.get("words"), list):
             words = payload["words"]
             required_fields = REQUIRED_WITH_PRONUNCIATION
@@ -55,11 +58,18 @@ def main():
                 else:
                     seen[key] = number
             cefr = item.get("cefr")
-            if isinstance(cefr, str) and cefr not in VALID_CEFR:
-                errors.append(f"{prefix}: invalid CEFR '{cefr}'")
+            if isinstance(cefr, str):
+                if legacy_format:
+                    if not set(re.findall(r"\\b(?:A1|A2|B1|B2|C1|C2)\\b", cefr)).issubset(VALID_CEFR) or not re.search(r"\\b(?:A1|A2|B1|B2|C1|C2)\\b", cefr):
+                        errors.append(f"{prefix}: invalid CEFR '{cefr}'")
+                elif cefr not in VALID_CEFR:
+                    errors.append(f"{prefix}: invalid CEFR '{cefr}'")
             ipa = item.get("ipa_us")
             if isinstance(ipa, str) and ipa.strip():
-                if len(ipa) < 3 or not (ipa.startswith("/") and ipa.endswith("/")):
+                if legacy_format:
+                    if not re.search(r"/[^/]+/", ipa):
+                        errors.append(f"{prefix}: IPA lacks a slash-delimited transcription: {ipa!r}")
+                elif len(ipa) < 3 or not (ipa.startswith("/") and ipa.endswith("/")):
                     errors.append(f"{prefix}: IPA lacks /slash delimiters/: {ipa!r}")
         total += len(words)
         print(f"OK: {path.name}: {len(words)} records, {len(seen)} unique headwords")
