@@ -9,42 +9,58 @@ internal data class GrammarQuizQuestion(
     val explanation: String
 )
 
+private data class GrammarTarget(
+    val words: List<String>,
+    val explanation: String
+)
+
+private val grammarTargets = listOf(
+    GrammarTarget(listOf("am", "is", "are", "was", "were"), "Choose the form of 'be' that agrees with the subject and tense."),
+    GrammarTarget(listOf("do", "does", "did"), "Use the auxiliary that matches the subject and tense."),
+    GrammarTarget(listOf("a", "an", "the"), "Choose the article that fits the noun and context."),
+    GrammarTarget(listOf("have", "has", "had"), "Choose the form of 'have' that agrees with the subject and tense.")
+)
+
+/**
+ * Builds English-only, example-based grammar questions.
+ * Each correct answer is a word taken from an example in the selected lesson.
+ * Distractors come from the same grammatical word group.
+ */
 internal fun generateGrammarQuiz(
-    lessonExamples: List<Pair<String, String>>,
+    lessonExamples: List<String>,
     questionCount: Int = 10,
     random: Random = Random.Default
 ): List<GrammarQuizQuestion> {
     if (lessonExamples.isEmpty() || questionCount <= 0) return emptyList()
 
-    val lessonPairs = lessonExamples
-        .filter { it.first.isNotBlank() && it.second.isNotBlank() }
+    val candidates = lessonExamples
+        .filter { it.isNotBlank() && containsEnglishLettersOnly(it) }
         .distinct()
+        .flatMap { sentence ->
+            grammarTargets.flatMap { target ->
+                target.words.mapNotNull { word ->
+                    val regex = Regex("\\b${Regex.escape(word)}\\b", RegexOption.IGNORE_CASE)
+                    val match = regex.find(sentence) ?: return@mapNotNull null
+                    val prompt = sentence.replaceRange(match.range, "____")
+                    Triple(prompt, word, target)
+                }
+            }
+        }
+        .distinctBy { Triple(it.first.lowercase(), it.second.lowercase(), it.third.words) }
         .shuffled(random)
-        .take(questionCount)
 
-    val allPairs = grammarExamplesByLesson.values.flatten()
-        .filter { it.first.isNotBlank() && it.second.isNotBlank() }
-        .distinct()
-
-    return lessonPairs.map { pair ->
-        val englishToPersian = random.nextBoolean()
-        val prompt = if (englishToPersian) pair.first else pair.second
-        val correct = if (englishToPersian) pair.second else pair.first
-        val distractors = allPairs.asSequence()
-            .filter { it != pair }
-            .map { if (englishToPersian) it.second else it.first }
-            .filter { it != correct && it != prompt }
+    return candidates.take(questionCount).map { (prompt, correct, target) ->
+        val options = (target.words.filterNot { it.equals(correct, ignoreCase = true) } + correct)
             .distinct()
             .shuffled(random)
-            .take(3)
-            .toList()
-        val options = (distractors + correct).shuffled(random)
         GrammarQuizQuestion(
             prompt = prompt,
             options = options,
-            correctIndex = options.indexOf(correct),
-            explanation = if (englishToPersian) "ترجمهٔ فارسی این مثال در بانک مثال‌های برنامه ثبت شده است."
-                else "جملهٔ انگلیسی، مثال اصلی همین درس است."
+            correctIndex = options.indexOfFirst { it.equals(correct, ignoreCase = true) },
+            explanation = target.explanation
         )
-    }
+    }.filter { it.options.size == 4 && it.correctIndex >= 0 }
 }
+
+private fun containsEnglishLettersOnly(text: String): Boolean =
+    text.none { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
