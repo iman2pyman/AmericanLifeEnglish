@@ -8,6 +8,19 @@ android {
     namespace = "com.ieamericanenglish.app"
     compileSdk = 35
 
+    flavorDimensions += "edition"
+
+    productFlavors {
+        create("review") {
+            dimension = "edition"
+            buildConfigField("boolean", "FULL_ACCESS", "true")
+        }
+        create("bazaar") {
+            dimension = "edition"
+            buildConfigField("boolean", "FULL_ACCESS", "false")
+        }
+    }
+
     defaultConfig {
         applicationId = "com.ieamericanenglish.app"
         minSdk = 23
@@ -37,7 +50,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 dependencies {
