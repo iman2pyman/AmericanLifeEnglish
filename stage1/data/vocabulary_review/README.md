@@ -23,3 +23,9 @@
 - The loader maps `meanings_fa`, `part_of_speech`, `ipa_us`, `pronunciation_guide_fa`, `cefr`, `definition_en`, `example_en`, `example_fa`, `synonyms_antonyms`, `word_family` and `collocations`.
 - The new candidate dataset is intentionally stored outside `app/src/main/assets`, so it does not enter search, level browsing or Leitner practice before editorial approval.
 - No production vocabulary asset or application source file has been changed in this audit commit.
+
+
+## Exact matches found in repository branches
+The following 79 source headwords already occur in at least one scanned vocabulary asset across the repository branches and were excluded from the pending candidate file:
+
+`absurd, access, accommodate, acute, adverse, advocate, arbitrary, array, artifact, aspire, asset, awesome, bias, bizarre, compassion, component, compound, comprehensive, confront, controversial, cope, coup, criterion, debris, deem, depict, deploy, diversity, evaluate, exploit, fatal, genocide, genre, habitat, hostile, imminent, indigenous, inevitable, infamous, inherent, integral, irrelevant, jurisdiction, landmark, lethal, mandate, manifest, mentor, modify, mortality, motivate, obscure, obsess, originate, perceive, phenomenon, potential, rail, realm, rhetoric, roster, sanction, site, stereotype, surge, technology, terminate, therapy, tolerate, tradition, trend, ultimate, universal, viable, vulnerable, precedent, premise, prestigious, profound`
