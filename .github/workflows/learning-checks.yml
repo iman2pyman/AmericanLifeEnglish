@@ -1,6 +1,12 @@
 name: Vocabulary Learning Checks
 
 on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - "stage1/app/src/main/assets/vocabulary_additional_*.json"
+      - "stage1/scripts/validate_vocabulary_assets.py"
+      - ".github/workflows/learning-checks.yml"
   pull_request:
     branches: [ main, master ]
     paths:
