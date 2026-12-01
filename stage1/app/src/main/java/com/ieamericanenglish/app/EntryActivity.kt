@@ -51,11 +51,11 @@ class EntryActivity : ComponentActivity() {
         val billingPreferences = getSharedPreferences("american_english_settings", MODE_PRIVATE)
         val lastPremiumCheck = billingPreferences.getLong("premium_checked_at", 0L)
         val cacheStillFresh = System.currentTimeMillis() - lastPremiumCheck < 24L * 60L * 60L * 1000L
-        premiumActive = BuildConfig.DEBUG || (billingPreferences.getBoolean("premium_active", false) && cacheStillFresh)
+        premiumActive = BuildConfig.FULL_ACCESS || (billingPreferences.getBoolean("premium_active", false) && cacheStillFresh)
         bazaarBilling = BazaarBillingManager(
             activity = this,
             onPremiumChanged = { active ->
-                runOnUiThread { premiumActive = BuildConfig.DEBUG || active }
+                runOnUiThread { premiumActive = BuildConfig.FULL_ACCESS || active }
                 getSharedPreferences("american_english_settings", MODE_PRIVATE)
                     .edit()
                     .putBoolean("premium_active", active)
