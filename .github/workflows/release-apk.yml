@@ -1,4 +1,4 @@
-name: Build Signed Release APK
+name: Build Signed Cafe Bazaar APK
 
 on:
   workflow_dispatch:
@@ -67,11 +67,11 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleBazaarRelease --no-daemon
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: AmericanLifeEnglish-Signed-Release
-          path: stage1/app/build/outputs/apk/release/*.apk
+          name: AmericanLifeEnglish-CafeBazaar-Signed
+          path: stage1/app/build/outputs/apk/bazaar/release/*.apk
           if-no-files-found: error
