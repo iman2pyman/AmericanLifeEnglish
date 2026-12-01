@@ -60,7 +60,8 @@ def main():
             cefr = item.get("cefr")
             if isinstance(cefr, str):
                 if legacy_format:
-                    if not set(re.findall(r"\\b(?:A1|A2|B1|B2|C1|C2)\\b", cefr)).issubset(VALID_CEFR) or not re.search(r"\\b(?:A1|A2|B1|B2|C1|C2)\\b", cefr):
+                    levels = re.findall(r"(?:A1|A2|B1|B2|C1|C2)", cefr)
+                    if not levels or not set(levels).issubset(VALID_CEFR):
                         errors.append(f"{prefix}: invalid CEFR '{cefr}'")
                 elif cefr not in VALID_CEFR:
                     errors.append(f"{prefix}: invalid CEFR '{cefr}'")
