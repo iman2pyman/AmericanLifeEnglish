@@ -16,9 +16,9 @@ private data class GrammarTarget(
 
 private val grammarTargets = listOf(
     GrammarTarget(listOf("am", "is", "are", "was", "were"), "Choose the form of 'be' that agrees with the subject and tense."),
-    GrammarTarget(listOf("do", "does", "did"), "Use the auxiliary that matches the subject and tense."),
-    GrammarTarget(listOf("a", "an", "the"), "Choose the article that fits the noun and context."),
-    GrammarTarget(listOf("have", "has", "had"), "Choose the form of 'have' that agrees with the subject and tense.")
+    GrammarTarget(listOf("do", "does", "did", "don't", "doesn't", "didn't"), "Use the auxiliary that matches the subject and tense."),
+    GrammarTarget(listOf("a", "an", "the", "some"), "Choose the determiner that fits the noun and context."),
+    GrammarTarget(listOf("have", "has", "had", "having"), "Choose the correct form of 'have' for this sentence.")
 )
 
 /**
