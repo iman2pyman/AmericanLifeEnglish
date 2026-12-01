@@ -6,6 +6,8 @@ on:
     paths:
       - "stage1/app/src/main/assets/vocabulary_additional_*.json"
       - "stage1/scripts/validate_vocabulary_assets.py"
+      - "stage1/app/src/main/java/**"
+      - "stage1/app/src/test/**"
       - ".github/workflows/learning-checks.yml"
   pull_request:
     branches: [ main, master ]
