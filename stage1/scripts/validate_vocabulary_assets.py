@@ -7,8 +7,9 @@ from pathlib import Path
 
 ASSET_DIR = Path(__file__).resolve().parents[1] / "app" / "src" / "main" / "assets"
 REQUIRED = ("word", "meanings_fa", "part_of_speech", "ipa_us",
-            "pronunciation_guide_fa", "cefr", "definition_en",
-            "example_en", "example_fa", "synonyms_antonyms")
+            "cefr", "definition_en", "example_en", "example_fa",
+            "synonyms_antonyms")
+REQUIRED_WITH_PRONUNCIATION = REQUIRED + ("pronunciation_guide_fa",)
 VALID_CEFR = {"A1", "A2", "B1", "B2", "C1", "C2"}
 
 def normalize(word):
@@ -26,9 +27,15 @@ def main():
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{path.name}: invalid JSON: {exc}")
             continue
-        words = payload.get("words") if isinstance(payload, dict) else None
-        if not isinstance(words, list):
-            errors.append(f"{path.name}: 'words' must be an array")
+        # Older assets use a top-level JSON array; newer assets wrap records in {"words": [...]}.
+        if isinstance(payload, list):
+            words = payload
+            required_fields = REQUIRED
+        elif isinstance(payload, dict) and isinstance(payload.get("words"), list):
+            words = payload["words"]
+            required_fields = REQUIRED_WITH_PRONUNCIATION
+        else:
+            errors.append(f"{path.name}: expected a JSON array or an object containing a 'words' array")
             continue
         seen = {}
         for number, item in enumerate(words, 1):
@@ -36,7 +43,7 @@ def main():
             if not isinstance(item, dict):
                 errors.append(f"{prefix}: record must be an object")
                 continue
-            for field in REQUIRED:
+            for field in required_fields:
                 value = item.get(field)
                 if not isinstance(value, str) or not value.strip():
                     errors.append(f"{prefix}: missing/empty '{field}'")
