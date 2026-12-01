@@ -37,6 +37,14 @@ jobs:
           yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses
           ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate additional vocabulary assets
+        run: python stage1/scripts/validate_vocabulary_assets.py
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
