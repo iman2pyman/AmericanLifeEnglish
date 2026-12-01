@@ -1,42 +1,48 @@
 package com.ieamericanenglish.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
 class GrammarQuizEngineTest {
     @Test
-    fun createsQuestionsOnlyFromSelectedLessonExamples() {
+    fun createsEnglishOnlyFillInTheBlankQuestionsFromLessonExamples() {
         val examples = listOf(
-            "She works every day." to "او هر روز کار می‌کند.",
-            "They are ready." to "آن‌ها آماده‌اند.",
-            "I bought a book." to "من یک کتاب خریدم.",
-            "We live here." to "ما اینجا زندگی می‌کنیم."
+            "She is a teacher.",
+            "They are ready.",
+            "I am at home.",
+            "He was tired."
         )
-        val quiz = generateGrammarQuiz(examples, questionCount = 3, random = Random(7))
-        assertEquals(3, quiz.size)
+        val quiz = generateGrammarQuiz(examples, questionCount = 4, random = Random(7))
+        assertEquals(4, quiz.size)
         quiz.forEach { question ->
+            assertTrue(question.prompt.contains("____"))
             assertEquals(4, question.options.size)
             assertEquals(4, question.options.distinct().size)
             assertTrue(question.correctIndex in question.options.indices)
-            assertTrue(question.options[question.correctIndex] in examples.flatMap { listOf(it.first, it.second) })
+            assertFalse(containsPersian(question.prompt))
+            question.options.forEach { assertFalse(containsPersian(it)) }
+            assertFalse(containsPersian(question.explanation))
         }
     }
 
     @Test
-    fun handlesSmallLessonsWithoutRepeatingQuestions() {
+    fun ignoresPersianAndNonGrammarExampleRows() {
         val quiz = generateGrammarQuiz(
-            listOf("I am ready." to "من آماده‌ام."),
-            questionCount = 10,
+            listOf("او is ready.", "She likes coffee.", "They are here."),
             random = Random(3)
         )
         assertEquals(1, quiz.size)
-        assertEquals(4, quiz.single().options.size)
+        assertTrue(quiz.single().prompt.startsWith("They"))
     }
 
     @Test
     fun emptyExamplesReturnNoQuestions() {
         assertTrue(generateGrammarQuiz(emptyList()).isEmpty())
     }
+
+    private fun containsPersian(value: String): Boolean =
+        value.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
 }
