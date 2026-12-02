@@ -62,13 +62,68 @@ class GrammarQuizEngineTest {
     }
 
     @Test
-    fun doesNotGenerateUnrelatedQuestionsForUnsupportedLessonTopics() {
+    fun generatesWordOrderQuestionsFromEnglishLessonExamples() {
+        val examples = listOf(
+            "I work in a hospital.",
+            "She is very kind.",
+            "We usually eat at home."
+        )
         val quiz = generateGrammarQuiz(
             lessonTitle = "ترتیب کلمات در جمله انگلیسی",
-            lessonExamples = listOf("She likes reading, writing, and hiking."),
+            lessonExamples = examples,
             random = Random(5)
         )
-        assertTrue(quiz.isEmpty())
+        assertEquals(3, quiz.size)
+        quiz.forEach { question ->
+            assertEquals(4, question.options.size)
+            assertTrue(question.correctIndex in question.options.indices)
+            assertTrue(question.options.contains(examples.firstOrNull { it == question.options[question.correctIndex] } ?: question.options[question.correctIndex]))
+            assertFalse(containsPersian(question.prompt))
+            assertTrue(question.options.none(::containsPersian))
+            assertFalse(containsPersian(question.explanation))
+        }
+        assertEquals(examples.toSet(), quiz.map { it.options[it.correctIndex] }.toSet())
+    }
+
+    @Test
+    fun generatesMeaningBasedMustHaveToShouldQuestionsInEnglishOnly() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "must, have to و should",
+            lessonExamples = listOf(
+                "You must wear a seat belt.",
+                "You don't have to come early.",
+                "You shouldn't skip meals."
+            ),
+            random = Random(67)
+        )
+        assertEquals(3, quiz.size)
+        assertEquals(setOf("must", "don't have to", "shouldn't"), quiz.map { it.options[it.correctIndex] }.toSet())
+        quiz.forEach {
+            assertEquals(4, it.options.size)
+            assertFalse(containsPersian(it.prompt))
+            assertTrue(it.options.none(::containsPersian))
+            assertFalse(containsPersian(it.explanation))
+        }
+    }
+
+    @Test
+    fun generatesCausativeHaveGetQuestionsFromTheLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "ساختار have/get something done",
+            lessonExamples = listOf("I had my car repaired.", "She's getting her hair cut."),
+            random = Random(71)
+        )
+        assertEquals(2, quiz.size)
+        assertEquals(
+            setOf("had my car repaired", "getting her hair cut"),
+            quiz.map { it.options[it.correctIndex].lowercase() }.toSet()
+        )
+        quiz.forEach {
+            assertEquals(4, it.options.size)
+            assertFalse(containsPersian(it.prompt))
+            assertTrue(it.options.none(::containsPersian))
+            assertFalse(containsPersian(it.explanation))
+        }
     }
 
     @Test
