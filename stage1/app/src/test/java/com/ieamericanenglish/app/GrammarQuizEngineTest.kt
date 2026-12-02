@@ -40,6 +40,17 @@ class GrammarQuizEngineTest {
     }
 
     @Test
+    fun createsQuestionWordItemsFromWhLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "سؤال‌های Wh-",
+            lessonExamples = listOf("Where do you live?", "Why did she leave?", "Who called you?"),
+            random = Random(17)
+        )
+        assertEquals(3, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
     fun supportsPassiveVoiceQuestionsFromPassiveExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "مجهول: حال و گذشته",
