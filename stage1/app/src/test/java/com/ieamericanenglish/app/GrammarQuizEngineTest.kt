@@ -88,6 +88,61 @@ class GrammarQuizEngineTest {
         assertTrue(generateGrammarQuiz("فعل be", listOf("She is ready."), 0).isEmpty())
     }
 
+    @Test
+    fun createsDemonstrativeQuestionsFromLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "this, that, these, those",
+            lessonExamples = listOf("This book is mine.", "Those shoes are new."),
+            random = Random(23)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
+    fun createsObligationQuestionsFromMustHaveToLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "must, have to و should",
+            lessonExamples = listOf("You must wear a seat belt.", "She has to work today."),
+            random = Random(29)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
+    fun createsReportedSpeechQuestionsFromItsOwnExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "گفتار غیرمستقیم: جمله خبری",
+            lessonExamples = listOf("She said that she had finished.", "He told me he was tired."),
+            random = Random(31)
+        )
+        assertEquals(4, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
+    fun createsCausativeQuestionsFromHaveGetExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "ساختار have/get something done",
+            lessonExamples = listOf("I had my car repaired.", "She gets her hair cut every month."),
+            random = Random(37)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
+    fun createsExclamativeQuestionsFromItsOwnExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "جملات تعجبی و تأکید",
+            lessonExamples = listOf("What a beautiful day!", "How quickly time flies!"),
+            random = Random(41)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
     private fun containsPersian(value: String): Boolean =
         value.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
 }
