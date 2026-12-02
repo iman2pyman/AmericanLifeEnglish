@@ -349,6 +349,7 @@ private fun LeitnerLearningScreen(
     var restored by remember { mutableStateOf(false) }
     val current = queue.getOrNull(index)
     val currentQuestion = questions.getOrNull(questionIndex)
+    var showMeaningAndDefinition by remember(current?.word) { mutableStateOf(false) }
     val tint = appColor(LevelColors[level] ?: Color(0xFF2563EB))
 
     fun refreshBoxes() { boxStats = learningStore?.leitnerBoxCounts(words, level).orEmpty() }
@@ -460,11 +461,28 @@ private fun LeitnerLearningScreen(
                         }
                         TextButton(onClick = { onSpeak(current.word) }) { Text("🔊 تلفظ") }
                     }
-                    DetailLabel("معنی فارسی")
-                    Text(current.meaningsFa, color = appColor(Color(0xFF18243A)), fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
-                    Spacer(Modifier.height(10.dp))
-                    DetailLabel("تعریف انگلیسی")
-                    Text(current.definitionEn, color = appColor(Color(0xFF4A5568)), fontSize = 13.sp, lineHeight = 22.sp)
+                    if (showMeaningAndDefinition) {
+                        DetailLabel("معنی فارسی")
+                        Text(current.meaningsFa, color = appColor(Color(0xFF18243A)), fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
+                        Spacer(Modifier.height(10.dp))
+                        DetailLabel("تعریف انگلیسی")
+                        Text(current.definitionEn, color = appColor(Color(0xFF4A5568)), fontSize = 13.sp, lineHeight = 22.sp)
+                        Spacer(Modifier.height(10.dp))
+                    } else {
+                        Text(
+                            "ابتدا معنی واژه را حدس بزن؛ سپس پاسخ را ببین.",
+                            color = appColor(Color(0xFF718096)),
+                            fontSize = 12.sp,
+                            lineHeight = 20.sp
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    OutlinedButton(
+                        onClick = { showMeaningAndDefinition = !showMeaningAndDefinition },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (showMeaningAndDefinition) "مخفی کردن معنی و تعریف" else "نمایش معنی و تعریف")
+                    }
                     Spacer(Modifier.height(10.dp))
                     DetailLabel("مثال کاربردی")
                     Text(current.exampleEn, color = appColor(Color(0xFF2563EB)), fontSize = 13.sp, lineHeight = 22.sp)
