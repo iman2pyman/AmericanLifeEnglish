@@ -623,13 +623,13 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
                 }
             }
         }
-        GrammarQuizPanel(examples = displayedExamples.map { it.first })
+        GrammarQuizPanel(lessonTitle = lesson.title, examples = displayedExamples.map { it.first })
         Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun GrammarQuizPanel(examples: List<String>) {
+private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
     var questions by remember(examples) { mutableStateOf(emptyList<GrammarQuizQuestion>()) }
     var questionIndex by remember(examples) { mutableIntStateOf(0) }
     var selectedAnswer by remember(examples) { mutableStateOf<Int?>(null) }
@@ -643,11 +643,15 @@ private fun GrammarQuizPanel(examples: List<String>) {
             Spacer(Modifier.height(10.dp))
             if (questions.isEmpty()) {
                 Button(onClick = {
-                    questions = generateGrammarQuiz(examples)
+                    questions = generateGrammarQuiz(lessonTitle, examples)
                     questionIndex = 0
                     selectedAnswer = null
                     score = 0
                 }, enabled = examples.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start Quiz") }
+                if (examples.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("New questions for this lesson are being prepared. Please check back after more examples are added.", color = appColor(Color(0xFF64748B)), fontSize = 12.sp)
+                }
             } else if (questionIndex >= questions.size) {
                 Text("Quiz Completed", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Text("Score: $score / ${questions.size}", color = appColor(Color(0xFF0F8B66)), fontWeight = FontWeight.Bold, fontSize = 15.sp)
