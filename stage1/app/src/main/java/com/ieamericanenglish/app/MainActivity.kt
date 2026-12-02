@@ -65,7 +65,7 @@ private fun AmericanEnglishApp() {
             InfoDialog(
                 if (help) "راهنمای برنامه" else "درباره برنامه و سازنده",
                 if (help) "از بخش جستجوی واژگان برای یافتن واژه‌ها استفاده خواهید کرد. در بخش آموزش واژگان مسیر یادگیری و تمرین‌ها قرار می‌گیرد. بخش گرامر نیز در مرحله بعد تکمیل خواهد شد. در این نسخه فقط محیط و چیدمان برنامه را بررسی می‌کنیم."
-                else "American English Vocabulary\n\nبرنامه‌ای برای کمک به فارسی‌زبانان در یادگیری انگلیسی آمریکایی.\n\nسازنده: اطلاعات سازنده در نسخه نهایی درج خواهد شد.",
+                else "American English Vocabulary\n\nبرنامه‌ای برای کمک به فارسی‌زبانان در یادگیری انگلیسی آمریکایی.\n\nسازنده: IA digital",
                 { dialog = null }
             )
         }
@@ -86,6 +86,8 @@ private fun HomeScreen(
                 .padding(horizontal = 22.dp, vertical = 30.dp)
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("IA digital", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = .13f)), contentAlignment = Alignment.Center) {
                         Text("A", color = Gold, fontSize = 25.sp, fontWeight = FontWeight.Black)
