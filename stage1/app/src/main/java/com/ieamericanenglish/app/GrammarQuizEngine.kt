@@ -88,9 +88,9 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
         "subjunctive" in t || "التزامی" in t ->
             add(listOf("be", "were", "insist", "suggest", "recommend"), "The subjunctive uses the base form in formal mandative clauses and were in hypothetical clauses.")
         "نشانه‌گذاری" in t ->
-            add(listOf(",", ";", ":"), "Choose punctuation that correctly separates or introduces the clause.")
+            add(listOf(",", ";", ":", "."), "Choose punctuation that correctly separates or introduces the clause.")
         "extraposition" in t || "اسنادی" in t ->
-            add(listOf("it", "there", "that"), "Use anticipatory it when a long infinitive or that-clause is placed after the predicate.")
+            add(listOf("it", "there", "that", "what"), "Use anticipatory it when a long infinitive or that-clause is placed after the predicate.")
         "افعال عبارتی" in t ->
             add(listOf("up", "out", "off", "on", "over", "away"), "Choose the particle that completes the phrasal verb.")
     }
