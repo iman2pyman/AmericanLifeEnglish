@@ -8,15 +8,15 @@ import kotlin.random.Random
 
 class GrammarQuizEngineTest {
     @Test
-    fun createsEnglishOnlyFillInTheBlankQuestionsFromLessonExamples() {
-        val examples = listOf(
-            "She is a teacher.",
-            "They are ready.",
-            "I am at home.",
-            "He was tired."
+    fun createsEnglishOnlyQuestionsForTheLessonGrammarTarget() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "فعل be در زمان حال و شکل کوتاه",
+            lessonExamples = listOf("She is a teacher.", "They are ready.", "I am at home."),
+            questionCount = 10,
+            random = Random(7)
         )
-        val quiz = generateGrammarQuiz(examples, questionCount = 4, random = Random(7))
-        assertEquals(4, quiz.size)
+
+        assertEquals(3, quiz.size)
         quiz.forEach { question ->
             assertTrue(question.prompt.contains("____"))
             assertEquals(4, question.options.size)
@@ -29,18 +29,52 @@ class GrammarQuizEngineTest {
     }
 
     @Test
-    fun ignoresPersianAndNonGrammarExampleRows() {
+    fun selectsPresentSimpleAuxiliariesOnlyForTheRelevantLesson() {
         val quiz = generateGrammarQuiz(
-            listOf("او is ready.", "She likes coffee.", "They are here."),
+            lessonTitle = "منفی و سؤال در حال ساده",
+            lessonExamples = listOf("Does she work here?", "They don't live nearby."),
             random = Random(3)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.options.size == 4 })
+    }
+
+    @Test
+    fun supportsPassiveVoiceQuestionsFromPassiveExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "مجهول: حال و گذشته",
+            lessonExamples = listOf("The room is cleaned every day.", "The bridge was built in 1990."),
+            random = Random(11)
+        )
+        assertEquals(2, quiz.size)
+        assertTrue(quiz.all { it.prompt.contains("____") })
+    }
+
+    @Test
+    fun doesNotGenerateUnrelatedQuestionsForUnsupportedLessonTopics() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "ساختار موازی در جمله",
+            lessonExamples = listOf("She likes reading, writing, and hiking."),
+            random = Random(5)
+        )
+        assertTrue(quiz.isEmpty())
+    }
+
+    @Test
+    fun ignoresPersianAndNonMatchingExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "فعل be در زمان حال و شکل کوتاه",
+            lessonExamples = listOf("او is ready.", "She likes coffee.", "They are here."),
+            random = Random(13)
         )
         assertEquals(1, quiz.size)
         assertTrue(quiz.single().prompt.startsWith("They"))
     }
 
     @Test
-    fun emptyExamplesReturnNoQuestions() {
-        assertTrue(generateGrammarQuiz(emptyList()).isEmpty())
+    fun emptyExamplesAndNonPositiveQuestionCountsReturnNoQuestions() {
+        assertTrue(generateGrammarQuiz("فعل be", emptyList()).isEmpty())
+        assertTrue(generateGrammarQuiz("فعل be", listOf("She is ready."), 0).isEmpty())
     }
 
     private fun containsPersian(value: String): Boolean =
