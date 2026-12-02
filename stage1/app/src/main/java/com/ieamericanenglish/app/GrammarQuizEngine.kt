@@ -34,14 +34,14 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
         "گذشته استمراری" in t ->
             add(listOf("was", "were", "is", "are", "am"), "Past continuous uses was or were before the -ing form.")
         "going to" in t ->
-            add(listOf("am", "is", "are"), "Use the form of be that agrees with the subject before going to.")
+            add(listOf("am", "is", "are", "was", "were"), "Use the form of be that agrees with the subject before going to.")
         "حال کامل استمراری" in t ->
-            add(listOf("have", "has"), "Present perfect continuous uses have or has before been + -ing.")
+            add(listOf("have", "has", "had", "will"), "Present perfect continuous uses have or has before been + -ing.")
         "حال کامل" in t || "گذشته کامل" in t || "آینده کامل" in t ->
             add(listOf("have", "has", "had", "will"), "Choose the auxiliary required by the perfect tense and subject.")
         "آینده با will" in t || "آینده استمراری" in t ->
             add(listOf("will", "won't", "would", "shall"), "Use will or won't followed by the appropriate verb form.")
-        "modal" in t || "وجهی" in t || "وجه‌نمایی" in t ->
+        ("modal" in t && "مجهول" !in t) || "وجهی" in t || "وجه‌نمایی" in t ->
             add(listOf("can", "could", "may", "might", "must", "should", "would"), "Choose the modal that expresses the intended meaning and degree of certainty.")
         "مقایسه" in t || "عالی" in t ->
             add(listOf("than", "as", "more", "most", "less", "least", "better", "best", "worse", "worst"), "Choose the comparative or superlative form that fits the sentence.")
