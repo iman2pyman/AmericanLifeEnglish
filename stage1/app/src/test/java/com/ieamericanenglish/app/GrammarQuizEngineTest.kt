@@ -53,7 +53,7 @@ class GrammarQuizEngineTest {
     @Test
     fun doesNotGenerateUnrelatedQuestionsForUnsupportedLessonTopics() {
         val quiz = generateGrammarQuiz(
-            lessonTitle = "ساختار موازی در جمله",
+            lessonTitle = "ترتیب کلمات در جمله انگلیسی",
             lessonExamples = listOf("She likes reading, writing, and hiking."),
             random = Random(5)
         )
