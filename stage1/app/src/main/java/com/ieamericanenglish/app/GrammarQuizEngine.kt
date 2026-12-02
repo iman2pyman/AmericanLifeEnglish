@@ -32,7 +32,7 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
             add(listOf("boxes"), "Most nouns ending in -x form the plural with -es.", listOf("boxes", "box", "boxs", "boxies"))
         }
         "this, that, these, those" in t -> {
-            val options = listOf("this/that", "these/those", "this/those", "these/that")
+            val options = listOf("This", "That", "These", "Those")
             add(listOf("This"), "This and that are used with singular nouns; these and those are used with plural nouns.", options)
             add(listOf("Those"), "This and that are used with singular nouns; these and those are used with plural nouns.", options)
         }
