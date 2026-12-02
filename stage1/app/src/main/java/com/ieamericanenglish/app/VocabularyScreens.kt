@@ -486,7 +486,9 @@ private fun LeitnerLearningScreen(
                     Spacer(Modifier.height(10.dp))
                     DetailLabel("مثال کاربردی")
                     Text(current.exampleEn, color = appColor(Color(0xFF2563EB)), fontSize = 13.sp, lineHeight = 22.sp)
-                    Text(current.exampleFa, color = appColor(Color(0xFF718096)), fontSize = 12.sp, lineHeight = 20.sp)
+                    if (showMeaningAndDefinition) {
+                        Text(current.exampleFa, color = appColor(Color(0xFF718096)), fontSize = 12.sp, lineHeight = 20.sp)
+                    }
                     Spacer(Modifier.height(16.dp))
                     Text("آیا این واژه را به خاطر سپرده‌ای؟", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
