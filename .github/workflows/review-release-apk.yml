@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/review-release-apk.yml'
       - 'stage1/app/src/main/res/drawable/ic_launcher.xml'
+      - 'stage1/app/src/main/res/drawable-nodpi/ic_launcher.png'
       - 'stage1/app/src/main/java/**'
       - 'stage1/app/src/main/kotlin/**'
       - 'stage1/app/src/main/AndroidManifest.xml'
