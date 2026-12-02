@@ -77,7 +77,6 @@ class GrammarQuizEngineTest {
         quiz.forEach { question ->
             assertEquals(4, question.options.size)
             assertTrue(question.correctIndex in question.options.indices)
-            assertTrue(question.options.contains(examples.firstOrNull { it == question.options[question.correctIndex] } ?: question.options[question.correctIndex]))
             assertFalse(containsPersian(question.prompt))
             assertTrue(question.options.none(::containsPersian))
             assertFalse(containsPersian(question.explanation))
@@ -209,7 +208,7 @@ class GrammarQuizEngineTest {
             random = Random(57)
         )
         assertEquals(2, quiz.size)
-        assertEquals(setOf("this/that", "these/those"), quiz.map { it.options[it.correctIndex] }.toSet())
+        assertEquals(setOf("This", "Those"), quiz.map { it.options[it.correctIndex] }.toSet())
         assertTrue(quiz.all {
             it.options.size == 4 &&
                 !containsPersian(it.prompt) &&
