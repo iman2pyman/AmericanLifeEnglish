@@ -658,7 +658,7 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
                 Text("Quiz Completed", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Text("Score: $score / ${questions.size}", color = appColor(Color(0xFF0F8B66)), fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 Button(onClick = {
-                    questions = generateGrammarQuiz(examples)
+                    questions = generateGrammarQuiz(lessonTitle, examples)
                     questionIndex = 0
                     selectedAnswer = null
                     score = 0
