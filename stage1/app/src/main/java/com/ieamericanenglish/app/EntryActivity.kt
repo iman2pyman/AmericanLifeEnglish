@@ -267,7 +267,7 @@ private fun AmericanEnglishRoot(
                 else """American Life English
 برنامه‌ای برای یادگیری انگلیسی آمریکایی با تمرکز بر واژگان کاربردی زندگی، کار و تحصیل.
 
-سازنده: imanmohammadpur
+سازنده: IA digital
 
 منابع و مراجع واژگان:
 • فهرست‌های واژگانی Oxford 3000 و Oxford 5000 برای انتخاب و اولویت‌بندی بخشی از مدخل‌ها
@@ -293,6 +293,14 @@ private fun HomeScreen(
     onHelp: () -> Unit, onAbout: () -> Unit, darkMode: Boolean, onToggleDarkMode: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).background(appColor(Page)), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            "IA digital",
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            color = appColor(Blue),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center
+        )
         Row(Modifier.fillMaxWidth().padding(end = 14.dp, top = 6.dp), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = onToggleDarkMode) {
                 Text(if (darkMode) "☀️ حالت روز" else "🌙 تم شب", color = appColor(Blue), fontWeight = FontWeight.Bold)
@@ -453,7 +461,7 @@ private fun WelcomeDialog(version: String, onClose: () -> Unit, onNeverShow: () 
                 Spacer(Modifier.height(10.dp))
                 Text("یادگیری انگلیسی آمریکایی برای زندگی، کار و تحصیل", color = appColor(Blue), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(14.dp))
-                Text("سازنده: ایمان محمدپور", color = appColor(Ink), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text("سازنده: IA digital", color = appColor(Ink), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 Text("نسخه: $version", color = appColor(Muted), fontSize = 12.sp)
                 Spacer(Modifier.height(14.dp))
                 Text("امکانات برنامه", color = appColor(Navy), fontSize = 15.sp, fontWeight = FontWeight.Bold)
