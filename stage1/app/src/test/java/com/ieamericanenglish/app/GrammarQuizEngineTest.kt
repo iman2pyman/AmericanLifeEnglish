@@ -106,7 +106,7 @@ class GrammarQuizEngineTest {
             lessonExamples = listOf("You must wear a seat belt.", "You don't have to come early.", "You shouldn't skip meals."),
             random = Random(29)
         )
-        assertEquals(3, quiz.size)
+        assertEquals("Generated prompts: ${quiz.map { it.prompt }}", 3, quiz.size)
         assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
     }
 
