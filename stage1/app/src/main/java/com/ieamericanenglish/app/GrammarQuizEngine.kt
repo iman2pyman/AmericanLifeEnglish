@@ -11,14 +11,15 @@ internal data class GrammarQuizQuestion(
 
 private data class GrammarTarget(
     val words: List<String>,
-    val explanation: String
+    val explanation: String,
+    val options: List<String> = words
 )
 
 private fun targetsForLesson(title: String): List<GrammarTarget> {
     val t = title.lowercase()
     val targets = mutableListOf<GrammarTarget>()
-    fun add(words: List<String>, explanation: String) {
-        targets += GrammarTarget(words, explanation)
+    fun add(words: List<String>, explanation: String, options: List<String> = words) {
+        targets += GrammarTarget(words, explanation, options)
     }
 
     when {
@@ -26,6 +27,16 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
             add(listOf("said", "told", "asked", "had", "was", "were"), "Reported statements commonly use a reporting verb and may shift tense when the reporting context is in the past.")
         "جملات تعجبی" in t ->
             add(listOf("do", "does", "did", "what", "how", "so", "such"), "Use do, does, or did for positive emphasis; what and how introduce exclamative structures.")
+        "اسم مفرد، جمع و جمع‌های بی‌قاعده" in t -> {
+            add(listOf("children"), "Use the irregular plural form after a plural number or determiner.", listOf("children", "child", "childs", "childes"))
+            add(listOf("boxes"), "Most nouns ending in -x form the plural with -es.", listOf("boxes", "box", "boxs", "boxies"))
+        }
+        "صفت‌ها و جایگاه آن‌ها" in t ->
+            add(listOf("comfortable"), "An adjective normally comes before the noun it modifies.", listOf("comfortable", "comfortably", "comfort", "comforted"))
+        "تفاوت زمان‌های اصلی و انتخاب زمان مناسب" in t -> {
+            add(listOf("working"), "The present continuous uses be + the -ing form.", listOf("working", "work", "worked", "works"))
+            add(listOf("worked"), "The present perfect uses have/has + the past participle.", listOf("worked", "work", "working", "works"))
+        }
         "حروف تعریف" in t -> add(listOf("a", "an", "the", "some"), "Choose the article that fits the noun and context.")
         "حال ساده" in t && ("منفی" in t || "سؤال" in t) ->
             add(listOf("do", "does", "don't", "doesn't"), "Use do or does with the correct subject; use the base verb after does.")
@@ -146,7 +157,7 @@ internal fun generateGrammarQuiz(
         .shuffled(random)
 
     return candidates.take(questionCount).map { (prompt, correct, target) ->
-        val alternatives = target.words
+        val alternatives = target.options
             .filterNot { it.equals(correct, ignoreCase = true) }
             .distinctBy { it.lowercase() }
             .shuffled(random)
