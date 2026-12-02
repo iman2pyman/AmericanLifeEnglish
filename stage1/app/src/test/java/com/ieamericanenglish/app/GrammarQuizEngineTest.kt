@@ -134,6 +134,42 @@ class GrammarQuizEngineTest {
         assertEquals("a few", quiz.single().options[quiz.single().correctIndex])
     }
 
+    @Test
+    fun generatesIrregularPluralQuestionsFromTheLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "اسم مفرد، جمع و جمع‌های بی‌قاعده",
+            lessonExamples = listOf("I have two children.", "Those boxes are heavy."),
+            random = Random(53)
+        )
+        assertEquals(2, quiz.size)
+        assertEquals(setOf("children", "boxes"), quiz.map { it.options[it.correctIndex] }.toSet())
+        assertTrue(quiz.all { it.options.size == 4 && !containsPersian(it.prompt) && it.options.none(::containsPersian) })
+    }
+
+    @Test
+    fun generatesAdjectivePositionQuestionsFromTheLessonExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "صفت‌ها و جایگاه آن‌ها",
+            lessonExamples = listOf("a comfortable chair"),
+            random = Random(59)
+        )
+        assertEquals(1, quiz.size)
+        assertEquals("a ____ chair", quiz.single().prompt)
+        assertEquals("comfortable", quiz.single().options[quiz.single().correctIndex])
+    }
+
+    @Test
+    fun generatesTenseFormQuestionsFromAuxiliaryContextInExamples() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "تفاوت زمان‌های اصلی و انتخاب زمان مناسب",
+            lessonExamples = listOf("I'm working tonight.", "I've worked here for years."),
+            random = Random(61)
+        )
+        assertEquals(2, quiz.size)
+        assertEquals(setOf("working", "worked"), quiz.map { it.options[it.correctIndex] }.toSet())
+        assertTrue(quiz.all { it.options.size == 4 && quiz.single().correctIndex in quiz.single().options.indices })
+    }
+
     private fun containsPersian(value: String): Boolean =
         value.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
 }
