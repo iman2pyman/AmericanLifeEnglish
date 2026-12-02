@@ -54,4 +54,4 @@ jobs:
 
       - name: Compile app and run unit tests (no APK task)
         working-directory: stage1
-        run: gradle :app:compileDebugKotlin :app:testDebugUnitTest --no-daemon
+        run: gradle :app:compileReviewDebugKotlin :app:testReviewDebugUnitTest --no-daemon
