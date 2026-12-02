@@ -634,6 +634,7 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
     var questionIndex by remember(examples) { mutableIntStateOf(0) }
     var selectedAnswer by remember(examples) { mutableStateOf<Int?>(null) }
     var score by remember(examples) { mutableIntStateOf(0) }
+    var quizAttempted by remember(examples, lessonTitle) { mutableStateOf(false) }
 
     Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp), shape = RoundedCornerShape(16.dp), color = appColor(Color.White), shadowElevation = 1.dp) {
         Column(Modifier.padding(15.dp)) {
@@ -647,10 +648,11 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
                     questionIndex = 0
                     selectedAnswer = null
                     score = 0
-                }, enabled = examples.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start Quiz") }
-                if (examples.isNotEmpty()) {
+                    quizAttempted = true
+                }, enabled = examples.isNotEmpty() && !quizAttempted, modifier = Modifier.fillMaxWidth()) { Text("Start Quiz") }
+                if (quizAttempted && questions.isEmpty()) {
                     Spacer(Modifier.height(6.dp))
-                    Text("New questions for this lesson are being prepared. Please check back after more examples are added.", color = appColor(Color(0xFF64748B)), fontSize = 12.sp)
+                    Text("There are not enough suitable English examples to create reliable questions for this lesson yet.", color = appColor(Color(0xFF64748B)), fontSize = 12.sp)
                 }
             } else if (questionIndex >= questions.size) {
                 Text("Quiz Completed", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.Bold, fontSize = 17.sp)
@@ -660,6 +662,7 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
                     questionIndex = 0
                     selectedAnswer = null
                     score = 0
+                    quizAttempted = false
                 }, modifier = Modifier.fillMaxWidth()) { Text("Try Again") }
             } else {
                 val question = questions[questionIndex]
