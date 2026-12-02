@@ -103,7 +103,7 @@ class GrammarQuizEngineTest {
     fun createsObligationQuestionsFromMustHaveToLessonExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "must, have to و should",
-            lessonExamples = listOf("You must wear a seat belt.", "She has to work today."),
+            lessonExamples = listOf("You must wear a seat belt.", "You don't have to come early.", "You shouldn't skip meals."),
             random = Random(29)
         )
         assertEquals(2, quiz.size)
@@ -114,7 +114,7 @@ class GrammarQuizEngineTest {
     fun createsReportedSpeechQuestionsFromItsOwnExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "گفتار غیرمستقیم: جمله خبری",
-            lessonExamples = listOf("She said that she had finished.", "He told me he was tired."),
+            lessonExamples = listOf("She said (that) she was tired.", "He told me he needed help."),
             random = Random(31)
         )
         assertEquals(4, quiz.size)
@@ -125,7 +125,7 @@ class GrammarQuizEngineTest {
     fun createsCausativeQuestionsFromHaveGetExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "ساختار have/get something done",
-            lessonExamples = listOf("I had my car repaired.", "She gets her hair cut every month."),
+            lessonExamples = listOf("I had my car repaired.", "She's getting her hair cut."),
             random = Random(37)
         )
         assertEquals(2, quiz.size)
@@ -136,7 +136,7 @@ class GrammarQuizEngineTest {
     fun createsExclamativeQuestionsFromItsOwnExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "جملات تعجبی و تأکید",
-            lessonExamples = listOf("What a beautiful day!", "How quickly time flies!"),
+            lessonExamples = listOf("I do appreciate your help.", "What a great idea!"),
             random = Random(41)
         )
         assertEquals(2, quiz.size)
