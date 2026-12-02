@@ -167,7 +167,13 @@ class GrammarQuizEngineTest {
         )
         assertEquals(2, quiz.size)
         assertEquals(setOf("working", "worked"), quiz.map { it.options[it.correctIndex] }.toSet())
-        assertTrue(quiz.all { it.options.size == 4 && quiz.single().correctIndex in quiz.single().options.indices })
+        assertTrue(quiz.all {
+            it.options.size == 4 &&
+                it.correctIndex in it.options.indices &&
+                !containsPersian(it.prompt) &&
+                it.options.none(::containsPersian) &&
+                !containsPersian(it.explanation)
+        })
     }
 
     private fun containsPersian(value: String): Boolean =
