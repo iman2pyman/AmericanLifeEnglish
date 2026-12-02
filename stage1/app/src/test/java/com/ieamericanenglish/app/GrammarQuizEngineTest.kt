@@ -147,6 +147,23 @@ class GrammarQuizEngineTest {
     }
 
     @Test
+    fun generatesDemonstrativeAgreementQuestionsWithoutPersianText() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "this, that, these, those",
+            lessonExamples = listOf("This is my phone.", "Those shoes are expensive."),
+            random = Random(57)
+        )
+        assertEquals(2, quiz.size)
+        assertEquals(setOf("this/that", "these/those"), quiz.map { it.options[it.correctIndex] }.toSet())
+        assertTrue(quiz.all {
+            it.options.size == 4 &&
+                !containsPersian(it.prompt) &&
+                it.options.none(::containsPersian) &&
+                !containsPersian(it.explanation)
+        })
+    }
+
+    @Test
     fun generatesAdjectivePositionQuestionsFromTheLessonExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "صفت‌ها و جایگاه آن‌ها",
