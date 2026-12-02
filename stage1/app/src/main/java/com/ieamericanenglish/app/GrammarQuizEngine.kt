@@ -22,17 +22,17 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
     }
 
     when {
-        "حروف تعریف" in t -> add(listOf("a", "an", "the"), "Choose the article that fits the noun and context.")
+        "حروف تعریف" in t -> add(listOf("a", "an", "the", "some"), "Choose the article that fits the noun and context.")
         "حال ساده" in t && ("منفی" in t || "سؤال" in t) ->
             add(listOf("do", "does", "don't", "doesn't"), "Use do or does with the correct subject; use the base verb after does.")
         "گذشته ساده" in t && ("منفی" in t || "سؤال" in t) ->
-            add(listOf("did", "didn't"), "Use did for questions and didn't for negatives, followed by the base verb.")
+            add(listOf("did", "didn't", "do", "does"), "Use did for questions and didn't for negatives, followed by the base verb.")
         "فعل be" in t || "کردن be" in t ->
             add(listOf("am", "is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't"), "Choose the form of be that agrees with the subject and tense.")
         "حال استمراری" in t ->
-            add(listOf("am", "is", "are"), "Present continuous uses am, is, or are before the -ing form.")
+            add(listOf("am", "is", "are", "was", "were"), "Present continuous uses am, is, or are before the -ing form.")
         "گذشته استمراری" in t ->
-            add(listOf("was", "were"), "Past continuous uses was or were before the -ing form.")
+            add(listOf("was", "were", "is", "are", "am"), "Past continuous uses was or were before the -ing form.")
         "going to" in t ->
             add(listOf("am", "is", "are"), "Use the form of be that agrees with the subject before going to.")
         "حال کامل استمراری" in t ->
@@ -40,7 +40,7 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
         "حال کامل" in t || "گذشته کامل" in t || "آینده کامل" in t ->
             add(listOf("have", "has", "had", "will"), "Choose the auxiliary required by the perfect tense and subject.")
         "آینده با will" in t || "آینده استمراری" in t ->
-            add(listOf("will", "won't"), "Use will or won't followed by the appropriate verb form.")
+            add(listOf("will", "won't", "would", "shall"), "Use will or won't followed by the appropriate verb form.")
         "modal" in t || "وجهی" in t || "وجه‌نمایی" in t ->
             add(listOf("can", "could", "may", "might", "must", "should", "would"), "Choose the modal that expresses the intended meaning and degree of certainty.")
         "مقایسه" in t || "عالی" in t ->
