@@ -14,35 +14,115 @@ private data class GrammarTarget(
     val explanation: String
 )
 
-private val grammarTargets = listOf(
-    GrammarTarget(listOf("am", "is", "are", "was", "were"), "Choose the form of 'be' that agrees with the subject and tense."),
-    GrammarTarget(listOf("do", "does", "did", "don't", "doesn't", "didn't"), "Use the auxiliary that matches the subject and tense."),
-    GrammarTarget(listOf("a", "an", "the", "some"), "Choose the determiner that fits the noun and context."),
-    GrammarTarget(listOf("have", "has", "had", "having"), "Choose the correct form of 'have' for this sentence.")
-)
+private fun targetsForLesson(title: String): List<GrammarTarget> {
+    val t = title.lowercase()
+    val targets = mutableListOf<GrammarTarget>()
+    fun add(words: List<String>, explanation: String) {
+        targets += GrammarTarget(words, explanation)
+    }
+
+    when {
+        "حروف تعریف" in t -> add(listOf("a", "an", "the"), "Choose the article that fits the noun and context.")
+        "حال ساده" in t && ("منفی" in t || "سؤال" in t) ->
+            add(listOf("do", "does", "don't", "doesn't"), "Use do or does with the correct subject; use the base verb after does.")
+        "گذشته ساده" in t && ("منفی" in t || "سؤال" in t) ->
+            add(listOf("did", "didn't"), "Use did for questions and didn't for negatives, followed by the base verb.")
+        "فعل be" in t || "کردن be" in t ->
+            add(listOf("am", "is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't"), "Choose the form of be that agrees with the subject and tense.")
+        "حال استمراری" in t ->
+            add(listOf("am", "is", "are"), "Present continuous uses am, is, or are before the -ing form.")
+        "گذشته استمراری" in t ->
+            add(listOf("was", "were"), "Past continuous uses was or were before the -ing form.")
+        "going to" in t ->
+            add(listOf("am", "is", "are"), "Use the form of be that agrees with the subject before going to.")
+        "حال کامل استمراری" in t ->
+            add(listOf("have", "has"), "Present perfect continuous uses have or has before been + -ing.")
+        "حال کامل" in t || "گذشته کامل" in t || "آینده کامل" in t ->
+            add(listOf("have", "has", "had", "will"), "Choose the auxiliary required by the perfect tense and subject.")
+        "آینده با will" in t || "آینده استمراری" in t ->
+            add(listOf("will", "won't"), "Use will or won't followed by the appropriate verb form.")
+        "modal" in t || "وجهی" in t || "وجه‌نمایی" in t ->
+            add(listOf("can", "could", "may", "might", "must", "should", "would"), "Choose the modal that expresses the intended meaning and degree of certainty.")
+        "مقایسه" in t || "عالی" in t ->
+            add(listOf("than", "as", "more", "most", "less", "least", "better", "best", "worse", "worst"), "Choose the comparative or superlative form that fits the sentence.")
+        "کمیت" in t || "قابل‌شمارش" in t || "مقدار" in t ->
+            add(listOf("much", "many", "few", "a few", "little", "a little", "some", "any", "no", "enough"), "Choose a quantifier that agrees with the noun and sentence type.")
+        "حروف اضافه" in t ->
+            add(listOf("in", "on", "at", "by", "for", "since", "from", "to", "with", "of", "about", "into", "over", "under", "between", "among"), "Choose the preposition that expresses the intended relationship.")
+        "موصولی" in t ->
+            add(listOf("who", "whom", "whose", "which", "that", "where"), "Choose the relative word that matches the role and reference.")
+        "شرطی" in t ->
+            add(listOf("if", "unless", "will", "would", "had", "were"), "Choose the conditional marker or verb form that matches the conditional pattern.")
+        "gerund" in t || "مصدر" in t || "ing به‌عنوان اسم" in t ->
+            add(listOf("to", "for", "about", "of"), "Choose the infinitive or preposition pattern required by the verb.")
+        "مجهول" in t ->
+            add(listOf("is", "are", "was", "were", "been", "being"), "Passive voice uses the appropriate form of be plus a past participle.")
+        "there is" in t ->
+            add(listOf("there is", "there are", "there was", "there were"), "Match there is/are to the number and tense of the subject.")
+        "قید" in t || "ابهام‌زدایی" in t ->
+            add(listOf("only", "almost", "even", "just", "usually", "always", "never", "often"), "Place the adverb to express the intended meaning clearly.")
+        "گزارش" in t ->
+            add(listOf("said", "told", "asked", "whether", "if"), "Choose the reporting verb or clause marker that fits the reported speech.")
+        "فاعل و فعل" in t || "تطابق" in t ->
+            add(listOf("is", "are", "was", "were", "has", "have", "does", "do"), "Make the verb agree with the grammatical subject.")
+        "ضمیر" in t ->
+            add(listOf("I", "me", "he", "him", "she", "her", "we", "us", "they", "them", "my", "mine", "their", "theirs"), "Choose the pronoun form required by its grammatical role.")
+        "حذف و جانشینی" in t ->
+            add(listOf("one", "ones", "do", "so", "not"), "Choose the appropriate substitute to avoid unnecessary repetition.")
+        "حروف ربط" in t || "پیوند منطقی" in t ->
+            add(listOf("and", "but", "or", "because", "although", "however", "therefore", "whereas", "despite"), "Choose the connector that expresses the intended logical relationship.")
+        "ساختار موازی" in t ->
+            add(listOf("and", "or", "both", "either", "neither"), "Keep coordinated grammatical forms parallel.")
+        "اسمی‌سازی" in t ->
+            add(listOf("decision", "analysis", "development", "growth", "failure", "success"), "Choose the noun form required by the sentence structure.")
+        "register" in t ->
+            add(listOf("could", "would", "can", "gonna", "going to"), "Choose a form appropriate to the level of formality.")
+        "امری" in t || "درخواست مؤدبانه" in t ->
+            add(listOf("please", "could", "would", "can"), "Choose the imperative or polite request form appropriate to the context.")
+        "وارونگی" in t ->
+            add(listOf("never", "rarely", "seldom", "only", "not until", "had", "were", "should"), "Inversion places an auxiliary before the subject after certain fronted expressions.")
+        "cleft" in t || "تأکید با" in t ->
+            add(listOf("what", "it", "that", "who"), "Choose the clause marker used in the cleft construction.")
+        "participle" in t || "کوتاه‌سازی موصولی" in t ->
+            add(listOf("being", "having", "given", "known", "written"), "Choose the participle form that creates the intended reduced clause.")
+        "subjunctive" in t || "التزامی" in t ->
+            add(listOf("be", "were", "insist", "suggest", "recommend"), "The subjunctive uses the base form in formal mandative clauses and were in hypothetical clauses.")
+        "نشانه‌گذاری" in t ->
+            add(listOf(",", ";", ":"), "Choose punctuation that correctly separates or introduces the clause.")
+        "extraposition" in t || "اسنادی" in t ->
+            add(listOf("it", "there", "that"), "Use anticipatory it when a long infinitive or that-clause is placed after the predicate.")
+        "افعال عبارتی" in t ->
+            add(listOf("up", "out", "off", "on", "over", "away"), "Choose the particle that completes the phrasal verb.")
+    }
+    return targets
+}
 
 /**
- * Builds English-only, example-based grammar questions.
- * Each correct answer is a word taken from an example in the selected lesson.
- * Distractors come from the same grammatical word group.
+ * Builds English-only, lesson-specific questions from the lesson's own examples.
+ * A question is emitted only when its target form occurs in an English example.
+ * Unsupported or ambiguous lessons safely produce no questions instead of unrelated ones.
  */
 internal fun generateGrammarQuiz(
+    lessonTitle: String,
     lessonExamples: List<String>,
     questionCount: Int = 10,
     random: Random = Random.Default
 ): List<GrammarQuizQuestion> {
     if (lessonExamples.isEmpty() || questionCount <= 0) return emptyList()
+    val targets = targetsForLesson(lessonTitle)
+    if (targets.isEmpty()) return emptyList()
 
     val candidates = lessonExamples
-        .filter { it.isNotBlank() && containsEnglishLettersOnly(it) }
+        .filter { it.isNotBlank() && !containsPersian(it) && it.any(Char::isLetter) }
         .distinct()
         .flatMap { sentence ->
-            grammarTargets.flatMap { target ->
-                target.words.mapNotNull { word ->
-                    val regex = Regex("\\b${Regex.escape(word)}\\b", RegexOption.IGNORE_CASE)
-                    val match = regex.find(sentence) ?: return@mapNotNull null
-                    val prompt = sentence.replaceRange(match.range, "____")
-                    Triple(prompt, word, target)
+            targets.flatMap { target ->
+                target.words.flatMap { word ->
+                    val regex = Regex("(?<![A-Za-z])${Regex.escape(word)}(?![A-Za-z])", RegexOption.IGNORE_CASE)
+                    regex.findAll(sentence).map { match ->
+                        val prompt = sentence.replaceRange(match.range, "____")
+                        Triple(prompt, word, target)
+                    }.toList()
                 }
             }
         }
@@ -50,9 +130,12 @@ internal fun generateGrammarQuiz(
         .shuffled(random)
 
     return candidates.take(questionCount).map { (prompt, correct, target) ->
-        val options = (target.words.filterNot { it.equals(correct, ignoreCase = true) }.shuffled(random).take(3) + correct)
-            .distinct()
+        val alternatives = target.words
+            .filterNot { it.equals(correct, ignoreCase = true) }
+            .distinctBy { it.lowercase() }
             .shuffled(random)
+            .take(3)
+        val options = (alternatives + correct).shuffled(random)
         GrammarQuizQuestion(
             prompt = prompt,
             options = options,
@@ -62,5 +145,5 @@ internal fun generateGrammarQuiz(
     }.filter { it.options.size == 4 && it.correctIndex >= 0 }
 }
 
-private fun containsEnglishLettersOnly(text: String): Boolean =
-    text.none { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
+private fun containsPersian(text: String): Boolean =
+    text.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' || it in '\u08A0'..'\u08FF' }
