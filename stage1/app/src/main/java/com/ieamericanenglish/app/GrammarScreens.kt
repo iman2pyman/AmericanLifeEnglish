@@ -8,6 +8,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import android.speech.tts.TextToSpeech
 import java.util.Locale
 import androidx.compose.runtime.*
@@ -636,8 +638,9 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
     var score by remember(examples, lessonTitle) { mutableIntStateOf(0) }
     var quizAttempted by remember(examples, lessonTitle) { mutableStateOf(false) }
 
-    Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp), shape = RoundedCornerShape(16.dp), color = appColor(Color.White), shadowElevation = 1.dp) {
-        Column(Modifier.padding(15.dp)) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp), shape = RoundedCornerShape(16.dp), color = appColor(Color.White), shadowElevation = 1.dp) {
+            Column(Modifier.padding(15.dp)) {
             Text("Grammar Quiz", color = appColor(Color(0xFF14213D)), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
             Spacer(Modifier.height(5.dp))
             Text("Complete each sentence using the correct grammar form from this lesson's examples.", color = appColor(Color(0xFF64748B)), fontSize = 12.sp, lineHeight = 20.sp)
@@ -703,6 +706,7 @@ private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
                 }
             }
         }
+    }
     }
 }
 
