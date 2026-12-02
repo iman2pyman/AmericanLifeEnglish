@@ -22,6 +22,16 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
     }
 
     when {
+        "this, that, these, those" in t ->
+            add(listOf("this", "that", "these", "those"), "Choose the demonstrative that agrees with the noun's number and distance.")
+        "must, have to" in t ->
+            add(listOf("must", "mustn't", "have to", "has to", "don't have to", "doesn't have to", "should"), "Choose the obligation or advice form that matches the subject and intended meaning.")
+        "گفتار غیرمستقیم" in t ->
+            add(listOf("said", "told", "asked", "had", "was", "were"), "Reported statements commonly use a reporting verb and may shift tense when the reporting context is in the past.")
+        "have/get something done" in t ->
+            add(listOf("have", "has", "had", "get", "gets", "got"), "The causative structure uses have or get with an object and a past participle.")
+        "جملات تعجبی" in t ->
+            add(listOf("what", "how", "so", "such"), "Choose the exclamative pattern that fits the adjective, adverb, or noun phrase.")
         "حروف تعریف" in t -> add(listOf("a", "an", "the", "some"), "Choose the article that fits the noun and context.")
         "حال ساده" in t && ("منفی" in t || "سؤال" in t) ->
             add(listOf("do", "does", "don't", "doesn't"), "Use do or does with the correct subject; use the base verb after does.")
