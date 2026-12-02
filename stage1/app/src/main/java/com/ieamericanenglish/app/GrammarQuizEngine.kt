@@ -27,6 +27,10 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
             add(listOf("do", "does", "don't", "doesn't"), "Use do or does with the correct subject; use the base verb after does.")
         "گذشته ساده" in t && ("منفی" in t || "سؤال" in t) ->
             add(listOf("did", "didn't", "do", "does"), "Use did for questions and didn't for negatives, followed by the base verb.")
+        "سؤال‌های wh" in t ->
+            add(listOf("what", "where", "when", "who", "why", "which", "whose", "how"), "Choose the question word that asks for the information required by the sentence.")
+        "سؤال‌های بله/خیر" in t ->
+            add(listOf("do", "does", "did", "am", "is", "are", "was", "were", "will", "can"), "Start a yes/no question with the auxiliary that matches the subject and tense.")
         "فعل be" in t || "کردن be" in t ->
             add(listOf("am", "is", "are", "was", "were", "isn't", "aren't", "wasn't", "weren't"), "Choose the form of be that agrees with the subject and tense.")
         "حال استمراری" in t ->
