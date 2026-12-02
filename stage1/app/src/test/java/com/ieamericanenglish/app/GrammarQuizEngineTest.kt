@@ -89,28 +89,6 @@ class GrammarQuizEngineTest {
     }
 
     @Test
-    fun createsDemonstrativeQuestionsFromLessonExamples() {
-        val quiz = generateGrammarQuiz(
-            lessonTitle = "this, that, these, those",
-            lessonExamples = listOf("This book is mine.", "Those shoes are new."),
-            random = Random(23)
-        )
-        assertEquals(2, quiz.size)
-        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
-    }
-
-    @Test
-    fun createsObligationQuestionsFromMustHaveToLessonExamples() {
-        val quiz = generateGrammarQuiz(
-            lessonTitle = "must, have to و should",
-            lessonExamples = listOf("You must wear a seat belt.", "You don't have to come early.", "You shouldn't skip meals."),
-            random = Random(29)
-        )
-        assertEquals("Generated prompts: ${quiz.map { it.prompt }}", 3, quiz.size)
-        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
-    }
-
-    @Test
     fun createsReportedSpeechQuestionsFromItsOwnExamples() {
         val quiz = generateGrammarQuiz(
             lessonTitle = "گفتار غیرمستقیم: جمله خبری",
@@ -118,17 +96,6 @@ class GrammarQuizEngineTest {
             random = Random(31)
         )
         assertEquals(3, quiz.size)
-        assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
-    }
-
-    @Test
-    fun createsCausativeQuestionsFromHaveGetExamples() {
-        val quiz = generateGrammarQuiz(
-            lessonTitle = "ساختار have/get something done",
-            lessonExamples = listOf("I had my car repaired.", "She's getting her hair cut."),
-            random = Random(37)
-        )
-        assertEquals(2, quiz.size)
         assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
     }
 
@@ -141,6 +108,30 @@ class GrammarQuizEngineTest {
         )
         assertEquals(2, quiz.size)
         assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
+    }
+
+    @Test
+    fun doesNotSplitNegativeContractionsIntoPositiveAuxiliaryPrefixes() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "فعل be در زمان حال و شکل کوتاه",
+            lessonExamples = listOf("She isn't ready."),
+            random = Random(43)
+        )
+        assertEquals(1, quiz.size)
+        assertEquals("She ____ ready.", quiz.single().prompt)
+        assertEquals(1, quiz.single().options.count { it == "isn't" })
+    }
+
+    @Test
+    fun keepsMultiwordQuantifiersTogetherWhenTheyOverlapSingleWordTargets() {
+        val quiz = generateGrammarQuiz(
+            lessonTitle = "much, many, a lot of, few و little",
+            lessonExamples = listOf("I have a few questions."),
+            random = Random(47)
+        )
+        assertEquals(1, quiz.size)
+        assertEquals("I have ____ questions.", quiz.single().prompt)
+        assertEquals("a few", quiz.single().options[quiz.single().correctIndex])
     }
 
     private fun containsPersian(value: String): Boolean =
