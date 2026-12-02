@@ -36,6 +36,15 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
             add(listOf("This"), "This and that are used with singular nouns; these and those are used with plural nouns.", options)
             add(listOf("Those"), "This and that are used with singular nouns; these and those are used with plural nouns.", options)
         }
+        "must, have to" in t || ("must" in t && "should" in t) -> {
+            add(listOf("must"), "Must expresses a strong obligation in this context; the other choices change the force or meaning of the statement.", listOf("must", "mustn't", "don't have to", "should"))
+            add(listOf("don't have to"), "Don't have to expresses absence of necessity; it does not mean prohibition.", listOf("don't have to", "mustn't", "shouldn't", "have to"))
+            add(listOf("shouldn't"), "Shouldn't gives advice against an action; mustn't expresses prohibition, while don't have to expresses no necessity.", listOf("shouldn't", "mustn't", "don't have to", "should"))
+        }
+        "have/get something done" in t || ("سببی" in t && "have" in t) -> {
+            add(listOf("had my car repaired"), "Have + object + past participle means someone else performed the service for the subject.", listOf("had my car repaired", "had my car repair", "had repaired my car", "repaired my car"))
+            add(listOf("getting her hair cut"), "Get + object + past participle means someone else is performing the service for the subject.", listOf("getting her hair cut", "getting her hair cutting", "getting cut her hair", "cutting her hair"))
+        }
         "صفت‌ها و جایگاه آن‌ها" in t ->
             add(listOf("comfortable"), "An adjective normally comes before the noun it modifies.", listOf("comfortable", "comfortably", "comfort", "comforted"))
         "تفاوت زمان‌های اصلی و انتخاب زمان مناسب" in t -> {
@@ -133,6 +142,9 @@ internal fun generateGrammarQuiz(
     random: Random = Random.Default
 ): List<GrammarQuizQuestion> {
     if (lessonExamples.isEmpty() || questionCount <= 0) return emptyList()
+    if ("ترتیب کلمات" in lessonTitle) {
+        return generateWordOrderQuiz(lessonExamples, questionCount, random)
+    }
     val targets = targetsForLesson(lessonTitle)
     if (targets.isEmpty()) return emptyList()
 
@@ -175,6 +187,42 @@ internal fun generateGrammarQuiz(
             explanation = target.explanation
         )
     }.filter { it.options.size == 4 && it.correctIndex >= 0 }
+}
+
+private fun generateWordOrderQuiz(
+    lessonExamples: List<String>,
+    questionCount: Int,
+    random: Random
+): List<GrammarQuizQuestion> {
+    val explanation = "In a basic English statement, the subject normally comes before the verb; the remaining elements follow the verb."
+    return lessonExamples
+        .filter { it.isNotBlank() && !containsPersian(it) && it.any(Char::isLetter) }
+        .distinct()
+        .mapNotNull { sentence ->
+            val trimmed = sentence.trim()
+            val punctuation = trimmed.lastOrNull()?.takeIf { it in ".!?;" }?.toString().orEmpty()
+            val body = if (punctuation.isNotEmpty()) trimmed.dropLast(1) else trimmed
+            val words = body.split(Regex("\\s+")).filter { it.isNotBlank() }
+            if (words.size < 4) return@mapNotNull null
+            val variants = listOf(
+                words.drop(1) + words.first(),
+                words.drop(2) + words.take(2),
+                words.reversed()
+            ).map { order ->
+                val reordered = order.joinToString(" ").replaceFirstChar { it.uppercase() } + punctuation
+                reordered
+            }.filterNot { it.equals(trimmed, ignoreCase = true) }.distinct()
+            if (variants.size < 3) return@mapNotNull null
+            val options = (variants.take(3) + trimmed).shuffled(random)
+            GrammarQuizQuestion(
+                prompt = "Choose the sentence with the correct basic English word order.",
+                options = options,
+                correctIndex = options.indexOf(trimmed),
+                explanation = explanation
+            )
+        }
+        .shuffled(random)
+        .take(questionCount)
 }
 
 private fun containsPersian(text: String): Boolean =
