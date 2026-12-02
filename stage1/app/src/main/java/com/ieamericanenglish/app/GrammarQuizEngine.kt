@@ -22,14 +22,8 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
     }
 
     when {
-        "this, that, these, those" in t ->
-            add(listOf("this", "that", "these", "those"), "Choose the demonstrative that agrees with the noun's number and distance.")
-        "must, have to" in t ->
-            add(listOf("must", "mustn't", "have to", "has to", "don't have to", "doesn't have to", "should", "shouldn't"), "Choose the obligation or advice form that matches the subject and intended meaning.")
         "گفتار غیرمستقیم" in t ->
             add(listOf("said", "told", "asked", "had", "was", "were"), "Reported statements commonly use a reporting verb and may shift tense when the reporting context is in the past.")
-        "have/get something done" in t ->
-            add(listOf("have", "has", "had", "get", "gets", "got", "getting"), "The causative structure uses have or get with an object and a past participle.")
         "جملات تعجبی" in t ->
             add(listOf("do", "does", "did", "what", "how", "so", "such"), "Use do, does, or did for positive emphasis; what and how introduce exclamative structures.")
         "حروف تعریف" in t -> add(listOf("a", "an", "the", "some"), "Choose the article that fits the noun and context.")
@@ -132,7 +126,7 @@ internal fun generateGrammarQuiz(
         .flatMap { sentence ->
             targets.flatMap { target ->
                 target.words.flatMap { word ->
-                    val regex = Regex("(?<![A-Za-z])${Regex.escape(word)}(?![A-Za-z])", RegexOption.IGNORE_CASE)
+                    val regex = Regex("(?<![A-Za-z'])${Regex.escape(word)}(?![A-Za-z'])", RegexOption.IGNORE_CASE)
                     regex.findAll(sentence).map { match ->
                         val prompt = sentence.replaceRange(match.range, "____")
                         Triple(prompt, word, target)
