@@ -49,7 +49,7 @@ private fun targetsForLesson(title: String): List<GrammarTarget> {
             add(listOf("can", "could", "may", "might", "must", "should", "would"), "Choose the modal that expresses the intended meaning and degree of certainty.")
         "مقایسه" in t || "عالی" in t ->
             add(listOf("than", "as", "more", "most", "less", "least", "better", "best", "worse", "worst"), "Choose the comparative or superlative form that fits the sentence.")
-        "کمیت" in t || "قابل‌شمارش" in t || "مقدار" in t ->
+        "کمیت" in t || "قابل‌شمارش" in t || "مقدار" in t || "some, any" in t || "much, many" in t || "determiners" in t || "کمیت‌نما" in t ->
             add(listOf("much", "many", "few", "a few", "little", "a little", "some", "any", "no", "enough"), "Choose a quantifier that agrees with the noun and sentence type.")
         "حروف اضافه" in t ->
             add(listOf("in", "on", "at", "by", "for", "since", "from", "to", "with", "of", "about", "into", "over", "under", "between", "among"), "Choose the preposition that expresses the intended relationship.")
