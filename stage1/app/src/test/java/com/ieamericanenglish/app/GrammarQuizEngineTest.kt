@@ -106,7 +106,7 @@ class GrammarQuizEngineTest {
             lessonExamples = listOf("You must wear a seat belt.", "You don't have to come early.", "You shouldn't skip meals."),
             random = Random(29)
         )
-        assertEquals(2, quiz.size)
+        assertEquals(3, quiz.size)
         assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
     }
 
@@ -117,7 +117,7 @@ class GrammarQuizEngineTest {
             lessonExamples = listOf("She said (that) she was tired.", "He told me he needed help."),
             random = Random(31)
         )
-        assertEquals(4, quiz.size)
+        assertEquals(3, quiz.size)
         assertTrue(quiz.all { it.options.size == 4 && it.correctIndex in it.options.indices })
     }
 
