@@ -125,13 +125,21 @@ internal fun generateGrammarQuiz(
         .distinct()
         .flatMap { sentence ->
             targets.flatMap { target ->
-                target.words.flatMap { word ->
+                val matches = target.words.flatMap { word ->
                     val regex = Regex("(?<![A-Za-z'])${Regex.escape(word)}(?![A-Za-z'])", RegexOption.IGNORE_CASE)
-                    regex.findAll(sentence).map { match ->
-                        val prompt = sentence.replaceRange(match.range, "____")
-                        Triple(prompt, word, target)
-                    }.toList()
+                    regex.findAll(sentence).map { match -> match to word }.toList()
                 }
+                matches
+                    .filter { (match, word) ->
+                        matches.none { (otherMatch, otherWord) ->
+                            otherWord.length > word.length &&
+                                otherMatch.range.first <= match.range.first &&
+                                otherMatch.range.last >= match.range.last
+                        }
+                    }
+                    .map { (match, word) ->
+                        Triple(sentence.replaceRange(match.range, "____"), word, target)
+                    }
             }
         }
         .distinctBy { Triple(it.first.lowercase(), it.second.lowercase(), it.third.words) }
