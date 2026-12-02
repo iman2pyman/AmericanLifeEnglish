@@ -630,10 +630,10 @@ private fun GrammarLessonDetail(lesson: GrammarLesson) {
 
 @Composable
 private fun GrammarQuizPanel(lessonTitle: String, examples: List<String>) {
-    var questions by remember(examples) { mutableStateOf(emptyList<GrammarQuizQuestion>()) }
-    var questionIndex by remember(examples) { mutableIntStateOf(0) }
-    var selectedAnswer by remember(examples) { mutableStateOf<Int?>(null) }
-    var score by remember(examples) { mutableIntStateOf(0) }
+    var questions by remember(examples, lessonTitle) { mutableStateOf(emptyList<GrammarQuizQuestion>()) }
+    var questionIndex by remember(examples, lessonTitle) { mutableIntStateOf(0) }
+    var selectedAnswer by remember(examples, lessonTitle) { mutableStateOf<Int?>(null) }
+    var score by remember(examples, lessonTitle) { mutableIntStateOf(0) }
     var quizAttempted by remember(examples, lessonTitle) { mutableStateOf(false) }
 
     Surface(Modifier.fillMaxWidth().padding(bottom = 12.dp), shape = RoundedCornerShape(16.dp), color = appColor(Color.White), shadowElevation = 1.dp) {
